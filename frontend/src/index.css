@@ -1,0 +1,17 @@
+/* Reset simples + layout básico */
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; font-family: ui-sans-serif, system-ui, Arial, Helvetica, sans-serif; color: #0f172a; }
+a { color: inherit; text-decoration: none; }
+.container { max-width: 1000px; margin: 0 auto; padding: 24px; }
+nav { display: flex; gap: 12px; padding: 12px 16px; background: #0ea5e9; color: white; align-items: center; }
+nav a { padding: 6px 10px; border-radius: 8px; }
+nav a.active { background: rgba(255,255,255,.2); }
+button { cursor: pointer; padding: 8px 12px; border: 1px solid #cbd5e1; border-radius: 8px; background: #f8fafc; }
+button.primary { background: #0ea5e9; border-color: #0284c7; color: white; }
+input, select { padding: 8px 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
+label { font-size: 14px; color: #334155; }
+.table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+.table th, .table td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
+.grid { display: grid; gap: 12px; }
+.grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
+.card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; background: #fff; }

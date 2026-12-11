@@ -5,6 +5,7 @@
     "moduleResolution": "NodeNext",
     "types": ["node"],
     "esModuleInterop": true,
+    "strict": true,
     "skipLibCheck": true,
     "outDir": "dist"
   },

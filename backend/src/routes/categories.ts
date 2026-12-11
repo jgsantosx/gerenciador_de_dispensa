@@ -1,39 +1,37 @@
 import { Router } from 'express';
+import { z } from 'zod';
 import { pool } from '../db.js';
+import { HttpError, idParam } from '../http.js';
 
 const r = Router();
 
-// Listar categorias
+const categoryBody = z.object({
+  name: z.string().trim().min(1, 'Nome é obrigatório').max(60),
+});
+
 r.get('/', async (_req, res) => {
   const [rows] = await pool.query('SELECT id, name FROM categories ORDER BY name');
   res.json(rows);
 });
 
-// Criar categoria
 r.post('/', async (req, res) => {
-  const name = String(req.body?.name || '').trim();
-  if (!name) return res.status(400).json({ message: 'name é obrigatório' });
-
+  const { name } = categoryBody.parse(req.body);
   const [result]: any = await pool.query('INSERT INTO categories (name) VALUES (?)', [name]);
   res.status(201).json({ id: result.insertId });
 });
 
-// Atualizar categoria
 r.put('/:id', async (req, res) => {
-  const id = Number(req.params.id);
-  const name = String(req.body?.name || '').trim();
-  if (!id || !name) return res.status(400).json({ message: 'id e name são obrigatórios' });
-
-  await pool.query('UPDATE categories SET name=? WHERE id=?', [name, id]);
+  const id = idParam.parse(req.params.id);
+  const { name } = categoryBody.parse(req.body);
+  const [result]: any = await pool.query('UPDATE categories SET name = ? WHERE id = ?', [name, id]);
+  if (!result.affectedRows) throw new HttpError(404, 'Categoria não encontrada');
   res.json({ ok: true });
 });
 
-// Deletar categoria
 r.delete('/:id', async (req, res) => {
-  const id = Number(req.params.id);
-  if (!id) return res.status(400).json({ message: 'id inválido' });
-
-  await pool.query('DELETE FROM categories WHERE id=?', [id]);
+  const id = idParam.parse(req.params.id);
+  const [result]: any = await pool.query('DELETE FROM categories WHERE id = ?', [id]);
+  if (!result.affectedRows) throw new HttpError(404, 'Categoria não encontrada');
   res.status(204).end();
 });
 

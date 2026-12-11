@@ -1,22 +1,13 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
+import type { StockRow } from '../api';
 import MovementForm from '../components/MovementForm';
 
-type StockRow = {
-  id: number;
-  name: string;
-  unit: string;
-  current_qty: number;
-};
-
-export default function Stock(): JSX.Element {
+export default function Stock() {
   const [rows, setRows] = useState<StockRow[]>([]);
 
-  // NÃO retornar Promise no effect:
   const load = () => {
-    void api.stocks.current()
-      .then((r: StockRow[]) => setRows(r))
-      .catch(console.error);
+    api.stocks.current().then(setRows).catch(console.error);
   };
 
   useEffect(() => {
@@ -40,7 +31,7 @@ export default function Stock(): JSX.Element {
             {rows.map((r) => (
               <tr key={r.id}>
                 <td>{r.name}</td>
-                <td>{Number(r.current_qty).toLocaleString()}</td>{/* <- atenção ao L maiúsculo */}
+                <td>{Number(r.current_qty).toLocaleString('pt-BR')}</td>
                 <td>{r.unit}</td>
               </tr>
             ))}

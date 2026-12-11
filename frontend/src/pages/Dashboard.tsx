@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { api } from '../api';
+import type { StockRow } from '../api';
 
 
 export default function Dashboard(){
-const [rows, setRows] = useState<any[]>([]);
+const [rows, setRows] = useState<StockRow[]>([]);
 useEffect(() => { api.stocks.current().then(setRows).catch(console.error); }, []);
 
 
@@ -18,7 +19,7 @@ return (
 {rows.map((r) => (
 <tr key={r.id}>
 <td>{r.name}</td>
-<td>{Number(r.current_qty).toLocaleString()}</td>
+<td>{Number(r.current_qty).toLocaleString('pt-BR')}</td>
 <td>{r.unit}</td>
 </tr>
 ))}

@@ -14,4 +14,11 @@ label { font-size: 14px; color: #334155; }
 .table th, .table td { border: 1px solid #e2e8f0; padding: 8px 10px; text-align: left; }
 .grid { display: grid; gap: 12px; }
 .grid-2 { grid-template-columns: repeat(2, minmax(0,1fr)); }
-.card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; background: #fff; }
+.card { border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; background: #fff; }.actions { display: flex; gap: 8px; align-items: end; }
+.row-actions { display: flex; gap: 6px; }
+button.danger { color: #b91c1c; border-color: #fecaca; }
+button:disabled { opacity: .6; cursor: default; }
+.error { grid-column: 1 / -1; margin: 0; padding: 8px 10px; border-radius: 8px; background: #fef2f2; color: #b91c1c; }
+.hint { color: #64748b; font-size: 14px; }
+label { display: block; margin-bottom: 4px; }
+input, select { width: 100%; }

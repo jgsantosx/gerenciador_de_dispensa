@@ -1,0 +1,13 @@
+# dependências e builds
+node_modules/
+dist/
+*.tsbuildinfo
+
+# variáveis de ambiente (copie de .env.example)
+.env
+.env.*
+!.env.example
+
+# logs e sistema
+*.log
+.DS_Store
